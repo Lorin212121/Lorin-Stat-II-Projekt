@@ -42,6 +42,10 @@ Aus der Datenseite der SBB lesen wir die 10 grössten Bahnhöfe nach Passagieren
 
 DTV = durchschnittlicher täglicher Verkehr (alle Tage), DWV = Werktage (Mo–Fr), DNWV = Nicht-Werktage (Sa, So, Feiertage); Personen pro Tag (Ein-, Aus- und Umsteigende).
 
+# Warum Abfahrts- statt Ankunftsverspätung?
+
+Untersucht wird die Abfahrtsverspätung, weil sie abbildet, was Reisende an den untersuchten Bahnhöfen direkt erleben. Bei Zügen, die an einem der Bahnhöfe starten, hängt sie fast nur von den Abläufen vor Ort ab. Bei durchfahrenden Zügen enthält sie zwar auch Verspätungen, die unterwegs entstanden sind, insgesamt ist sie aber weniger von der übrigen Strecke abhängig als die Ankunftsverspätung. Zu beachten ist, dass die offizielle Pünktlichkeitsstatistik der SBB auf der Ankunft beruht (pünktlich = weniger als 3 Minuten Verspätung). Die Resultate dieser Arbeit sind darum nicht direkt mit den SBB-Pünktlichkeitswerten vergleichbar.
+
 # Literaturverzeichnis:
 Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Routledge. https://doi.org/10.4324/9780203771587
 SBB Open Data, Datensatz «Passagierfrequenz», Jahr 2025, abgerufen am 27.11.2026 von https://data.sbb.ch/explore/dataset/passagierfrequenz/table/?disjunctive.kt_ct_cantone&disjunctive.isb_gi&refine.jahr_annee_anno=2025&sort=dtv_tjm_tgm
