@@ -4,7 +4,7 @@
 # filtert sie und speichert pro Monat ein kleines CSV in daten/gefiltert/.
 # Ablauf pro Monat: ZIP herunterladen -> Tagesdateien filtern -> CSV speichern -> ZIP löschen.
 #
-# Die "# %%"-Zeilen sind Zellgrenzen. VS Code und Jupyter zeigen sie als einzelne Zellen an.
+
 
 # %% Pakete
 from pathlib import Path
@@ -99,7 +99,7 @@ print(f"{len(links)} Links gefunden:")
 for link in links:
     print(link)
 # Erwartet: 12 Links (einer pro Monat, Version 1).
-# Sind es 0, schau dir die Adresse "Dateiliste von" im Browser an.
+
 
 
 # %% Funktionen
@@ -177,7 +177,7 @@ def verarbeite_monat(zip_pfad, ziel_csv):
     monat = pd.concat(tage, ignore_index=True)
     temp = ziel_csv.with_suffix(".tmp")
     monat.to_csv(temp, index=False)
-    temp.rename(ziel_csv)  # erst am Schluss umbenennen: existiert die Datei, ist sie vollständig
+    temp.rename(ziel_csv)  
     return len(monat)
 
 
@@ -196,7 +196,7 @@ for url in links[:MAX_MONATE]:
     print(f"  -> {ziel_csv.name} gespeichert ({anzahl:,} Zeilen)")
 
     if ZIP_LOESCHEN:
-        zip_pfad.unlink()  # erst löschen, nachdem das CSV sicher geschrieben ist
+        zip_pfad.unlink()  
         print(f"  {zip_pfad.name} gelöscht")
 
 print("Fertig.")

@@ -23,5 +23,25 @@ Grundlage sind die Ist-Daten des Schweizer öffentlichen Verkehrs für das Jahr 
 3. Signifikanzniveau und Power definieren: Verwendet werden das Signifikanzniveau α = 0.05 und eine angestrebte Power von 1 − β = 0.80, entsprechend den üblichen Konventionen nach Cohen (1988).
 4. Analyse: Die Fragestellungen werden mit multipler linearer Regression (OLS) in Python (statsmodels) beantwortet: Verspätung ~ Bahnhof + Zugtyp + Tageszeit + Wochentag, alle als Dummy-Variablen. Für Frage 1 wird der Zuwachs des adjustierten R² pro Faktor verglichen, für Frage 2 die Bahnhofskoeffizienten. Dargestellt werden Koeffizienten mit Konfidenzintervallen, adjustiertes R² und eine Residuenanalyse. Wegen der grossen Stichprobe wird vor allem die Effektgrösse interpretiert. Die Ergebnisse werden in einem separaten PDF-Bericht festgehalten.
 
+# Bahnhöfe:
+
+Aus der Datenseite der SBB lesen wir die 10 grössten Bahnhöfe nach Passagieren im Jahr 2025:
+
+| Rang | Bahnhof            | UIC     | Kanton | DTV     | DWV     | DNWV    | Bemerkung                                            |
+|-----:|--------------------|---------|--------|--------:|--------:|--------:|------------------------------------------------------|
+| 1    | Zürich HB          | 8503000 | ZH     | 449'800 | 480'900 | 380'600 | inkl. ZLOE, ZMUS und ZUSZ                            |
+| 2    | Bern               | 8507000 | BE     | 177'000 | 191'700 | 144'300 | ohne RBS                                             |
+| 3    | Luzern             | 8505000 | LU     | 108'800 | 114'900 |  95'400 |                                                      |
+| 4    | Winterthur         | 8506000 | ZH     | 103'800 | 116'400 |  75'800 |                                                      |
+| 5    | Basel SBB          | 8500010 | BS     | 103'800 | 112'100 |  85'600 | Ein-/Aussteigende ins/aus dem Ausland nur teilweise erfasst |
+| 6    | Lausanne           | 8501120 | VD     |  97'500 | 107'700 |  75'000 |                                                      |
+| 7    | Zürich Oerlikon    | 8503006 | ZH     |  86'200 |  99'900 |  55'700 |                                                      |
+| 8    | Genève             | 8501008 | GE     |  83'100 |  92'900 |  61'400 | Ein-/Aussteigende ins/aus dem Ausland nur teilweise erfasst |
+| 9    | Olten              | 8500218 | SO     |  81'600 |  86'700 |  70'500 |                                                      |
+| 10   | Zürich Stadelhofen | 8503003 | ZH     |  75'200 |  86'700 |  49'500 |                                                      |
+
+DTV = durchschnittlicher täglicher Verkehr (alle Tage), DWV = Werktage (Mo–Fr), DNWV = Nicht-Werktage (Sa, So, Feiertage); Personen pro Tag (Ein-, Aus- und Umsteigende).
+
 # Literaturverzeichnis:
 Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Routledge. https://doi.org/10.4324/9780203771587
+SBB Open Data, Datensatz «Passagierfrequenz», Jahr 2025, abgerufen am 27.11.2026 von https://data.sbb.ch/explore/dataset/passagierfrequenz/table/?disjunctive.kt_ct_cantone&disjunctive.isb_gi&refine.jahr_annee_anno=2025&sort=dtv_tjm_tgm
