@@ -7,7 +7,8 @@ Ein Projekt von Lorin Büchel im Modul "STAT02" der HSLU
 Analyse von Fahrdaten von Zügen, um den Einfluss verschiedener Faktoren auf die Pünktlichkeit von Zügen an den 10 grössten Schweizer Bahnhöfen im Jahr 2025 zu ermitteln. Das Projekt soll folgende Fragen beantworten:
 
 1. Welche der Faktoren Bahnhof, Zugtyp, Tageszeit und Wochentag haben den grössten Einfluss auf die Abfahrtsverspätung an den 10 grössten Schweizer Bahnhöfen?
-2. Welcher der 10 grössten Schweizer Bahnhöfe weist unter Berücksichtigung von Zugtyp, Tageszeit und Wochentag die grösste durchschnittliche Abfahrtsverspätung auf? 
+2. Weisst einer dieser 10 Bahnhöfe unter Berücksichtigung dieser Prädiktoren eine Signifikant grössere Abfahrtsverspätung auf als andere?
+
 
 
 Beantwortet werden diese Fragen mit multipler linearer Regression. Die Prädiktoren sind der Abfahrtsbahnhof, der Zugtyp (IC, IR, RE, R, S, und Internationale Züge), die Tageszeit und der Wochentag. Die Zielvariable ist die Abfahrtsverspätung in Minuten. Untersucht werden alle Abfahrten an den 10 Bahnhöfen, unabhängig davon, ob der Zug dort startet oder durchfährt. 
