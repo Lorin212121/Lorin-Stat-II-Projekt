@@ -11,6 +11,20 @@ Analyse von Fahrdaten von Zügen, um den Einfluss verschiedener Faktoren auf die
 
 Beantwortet werden diese Fragen mit einem verallgemeinerten linearen Modell (Gamma-GLM mit Log-Link). Eine multiple lineare Regression (OLS) dient als Vergleichsmodell. Die Prädiktoren sind der Abfahrtsbahnhof, der Zugtyp (IC, IR, RE, R, S, und Internationale Züge), die Tageszeit und der Wochentag. Die Zielvariable ist die Abfahrtsverspätung in Minuten. Untersucht werden alle Abfahrten an den 10 Bahnhöfen, unabhängig davon, ob der Zug dort startet oder bereits von einem anderen Bahnhof kommt. 
 
+# Relevanz und Eingrenzung:
+
+Pünktlichkeit ist eines der wichtigsten Qualitätsmerkmale des öffentlichen Verkehrs. An den grossen Bahnhöfen steigen täglich Hunderttausende Personen ein, aus und um (Zürich HB allein rund 450'000 pro Tag, siehe Tabelle unten). Schon kleine Verspätungen können dort Anschlüsse gefährden. Zu wissen, welche Faktoren die Abfahrtsverspätung am stärksten beeinflussen und an welchen Bahnhöfen sie besonders hoch ist, hilft Reisenden bei der Planung und Bahnbetreibern dabei, Massnahmen gezielt einzusetzen.
+
+Untersucht werden nur Zugabfahrten im Jahr 2025 an den 10 grössten Schweizer Bahnhöfen. Nicht untersucht werden Ankunftsverspätungen, Zugausfälle, Bus und Tram sowie die Ursachen der Verspätungen (z.B. Störungen, Baustellen, Wetter). Ziel ist auch keine Vorhersage einzelner Verspätungen, sondern der Vergleich der Einflussfaktoren.
+
+# Theoretischer Hintergrund:
+
+- **Hypothesentest:** Ein Test verwirft $H_0$, wenn der p-Wert kleiner als das Signifikanzniveau $\alpha$ ist. $\alpha$ ist die Wahrscheinlichkeit für einen Fehler 1. Art, die Macht $1-\beta$ die Wahrscheinlichkeit, einen vorhandenen Effekt zu erkennen (Kalisch et al., 2023, Kap. 3.2.2). Bei mehreren Tests wird $\alpha$ nach Bonferroni durch die Anzahl Tests geteilt.
+- **Median statt Mittelwert:** Der Median ist robust gegenüber Ausreissern und beschreibt bei schiefen Verteilungen den typischen Wert besser als der Mittelwert (Kalisch et al., 2023, Kap. 4.3.1).
+- **Gamma-GLM:** Ein GLM verbindet den Erwartungswert der Zielvariable über eine Link-Funktion mit den Prädiktoren. Die Gamma-Verteilung eignet sich für stetige, strikt positive und rechtsschiefe Daten. Mit dem Log-Link wirken die Koeffizienten multiplikativ, $e^{\beta}$ ist ein Faktor (Rodríguez, 2007).
+- **Likelihood-Ratio-Test:** Er vergleicht ein Modell mit und ohne einen Faktor. Die Teststatistik ist die Differenz der Devianzen, geteilt durch den Dispersionsparameter. Sie ist unter $H_0$ annähernd $\chi^2$-verteilt, mit der Anzahl weggelassener Koeffizienten als Freiheitsgraden (Rodríguez, 2007).
+- **Geclusterte Standardfehler:** Sind Beobachtungen positiv korreliert, ist die Unsicherheit von Schätzungen grösser als bei unabhängigen Daten (Kalisch et al., 2023, Kap. 4.6.3). Geclusterte Standardfehler erlauben Abhängigkeiten innerhalb von Gruppen (hier: Betriebstag) und korrigieren die Standardfehler entsprechend (Cameron & Miller, 2015).
+
 # Daten:
 
 Grundlage sind die Ist-Daten des Schweizer öffentlichen Verkehrs für das Jahr 2025, bezogen aus dem Archiv von opentransportdata.swiss (https://archive.opentransportdata.swiss/actual_data_archive.htm#2025). Sie enthalten für jeden Halt jeder Fahrt die geplante und die tatsächliche Ankunfts- und Abfahrtszeit.
@@ -65,14 +79,32 @@ Die Unterschiede zwischen den Bahnhöfen sind statistisch eindeutig, praktisch a
 
 # Literaturverzeichnis:
 
+Cameron, A. C. & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. Journal of Human Resources, 50(2), 317–372. Abgerufen am 18.12.2026 von http://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf
+
 Chen, H., Cohen, P. & Chen, S. (2010). How big is a big odds ratio? Interpreting the magnitudes of odds ratios in epidemiological studies. Communications in Statistics – Simulation and Computation, 39(4), 860–864. https://doi.org/10.1080/03610911003650383
 
 Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Routledge. https://doi.org/10.4324/9780203771587
+
+Kalisch, M., Meier, L., Bühlmann, P., Künsch, H. & Hauser, A. (2023). Einführung Statistik. Skript zum Weiterbildungs-Lehrgang 2023–2025, ETH Zürich.
 
 McFadden, D. (1979). Quantitative methods for analysing travel behaviour of individuals: Some recent developments. In D. A. Hensher & P. R. Stopher (Hrsg.), Behavioural Travel Modelling (S. 279–318). Croom Helm.
 
 opentransportdata.swiss, Ist-Daten 2025, Archiv, abgerufen am 27.11.2026 von https://archive.opentransportdata.swiss/actual_data_archive.htm#2025
 
+Rodríguez, G. (2007). Lecture notes on generalized linear models. Princeton University. Abgerufen am 18.12.2026 von https://grodri.github.io/glms/notes/
+
 SBB Open Data, Datensatz «Passagierfrequenz», Jahr 2025, abgerufen am 27.11.2026 von https://data.sbb.ch/explore/dataset/passagierfrequenz/table/?disjunctive.kt_ct_cantone&disjunctive.isb_gi&refine.jahr_annee_anno=2025&sort=dtv_tjm_tgm
 
 swissinfo.ch (2026). Swiss Federal Railways reports record punctuality in 2025. Abgerufen am 18.12.2026 von https://www.swissinfo.ch/eng/swiss-politics/swiss-federal-railways-reports-record-punctuality-in-2025/90842888
+
+# Verwendung von KI-Hilfsmitteln:
+
+Bei der Erarbeitung dieses Projekts wurde Claude Code (Anthropic) als Hilfsmittel eingesetzt, insbesondere bei der Erstellung der Visualisierungen in der explorativen Datenanalyse und der Darstellung der Ergebnisse, sowie bei der Erarbeitung der theoretischen Grundlagen zu Methoden, die im Unterricht nicht behandelt wurden (Likelihood-Ratio-Test, geclusterte Standardfehler, Effektkodierung, Zwei-Teil-Modell). Daneben diente Claude Code zur Unterstützung beim Programmieren, bei der Fehlersuche und beim Umformulieren von Texten. 
+
+# Eidesstattliche Erklärung:
+
+Ich erkläre hiermit, dass ich die vorliegende Projektarbeit selbstständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel verwendet habe. Alle Stellen, die wörtlich oder sinngemäss aus Quellen übernommen wurden, sind als solche gekennzeichnet.
+
+Rotkreuz, 19.12.2026
+
+Lorin Büchel
