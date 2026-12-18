@@ -65,8 +65,6 @@ Die Unterschiede zwischen den Bahnhöfen sind statistisch eindeutig, praktisch a
 
 # Literaturverzeichnis:
 
-cash.ch (2026). Rekordjahr 2025: Die SBB ist in 94,1 Prozent der Fälle pünktlich. Abgerufen am 18.12.2026 von https://www.cash.ch/news/top-news/rekordjahr-2025-die-sbb-ist-in-941-prozent-der-fallen-punktlich-902642
-
 Chen, H., Cohen, P. & Chen, S. (2010). How big is a big odds ratio? Interpreting the magnitudes of odds ratios in epidemiological studies. Communications in Statistics – Simulation and Computation, 39(4), 860–864. https://doi.org/10.1080/03610911003650383
 
 Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Routledge. https://doi.org/10.4324/9780203771587
@@ -76,3 +74,5 @@ McFadden, D. (1979). Quantitative methods for analysing travel behaviour of indi
 opentransportdata.swiss, Ist-Daten 2025, Archiv, abgerufen am 27.11.2026 von https://archive.opentransportdata.swiss/actual_data_archive.htm#2025
 
 SBB Open Data, Datensatz «Passagierfrequenz», Jahr 2025, abgerufen am 27.11.2026 von https://data.sbb.ch/explore/dataset/passagierfrequenz/table/?disjunctive.kt_ct_cantone&disjunctive.isb_gi&refine.jahr_annee_anno=2025&sort=dtv_tjm_tgm
+
+swissinfo.ch (2026). Swiss Federal Railways reports record punctuality in 2025. Abgerufen am 18.12.2026 von https://www.swissinfo.ch/eng/swiss-politics/swiss-federal-railways-reports-record-punctuality-in-2025/90842888
