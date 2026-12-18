@@ -7,11 +7,9 @@ Ein Projekt von Lorin Büchel im Modul "STAT02" der HSLU
 Analyse von Fahrdaten von Zügen, um den Einfluss verschiedener Faktoren auf die Pünktlichkeit von Zügen an den 10 grössten Schweizer Bahnhöfen im Jahr 2025 zu ermitteln. Das Projekt soll folgende Fragen beantworten:
 
 1. Welche der Faktoren Bahnhof, Zugtyp, Tageszeit und Wochentag haben den grössten Einfluss auf die Abfahrtsverspätung an den 10 grössten Schweizer Bahnhöfen?
-2. Weisst einer dieser 10 Bahnhöfe unter Berücksichtigung dieser Prädiktoren eine Signifikant grössere Abfahrtsverspätung auf als andere?
+2. Weist einer dieser 10 Bahnhöfe unter Berücksichtigung der übrigen Prädiktoren eine signifikant grössere Abfahrtsverspätung auf als der Durchschnitt aller Bahnhöfe?
 
-
-
-Beantwortet werden diese Fragen mit multipler linearer Regression. Die Prädiktoren sind der Abfahrtsbahnhof, der Zugtyp (IC, IR, RE, R, S, und Internationale Züge), die Tageszeit und der Wochentag. Die Zielvariable ist die Abfahrtsverspätung in Minuten. Untersucht werden alle Abfahrten an den 10 Bahnhöfen, unabhängig davon, ob der Zug dort startet oder durchfährt. 
+Beantwortet werden diese Fragen mit einem verallgemeinerten linearen Modell (Gamma-GLM mit Log-Link). Eine multiple lineare Regression (OLS) dient als Vergleichsmodell. Die Prädiktoren sind der Abfahrtsbahnhof, der Zugtyp (IC, IR, RE, R, S, und Internationale Züge), die Tageszeit und der Wochentag. Die Zielvariable ist die Abfahrtsverspätung in Minuten. Untersucht werden alle Abfahrten an den 10 Bahnhöfen, unabhängig davon, ob der Zug dort startet oder bereits von einem anderen Bahnhof kommt. 
 
 # Daten:
 
@@ -19,10 +17,10 @@ Grundlage sind die Ist-Daten des Schweizer öffentlichen Verkehrs für das Jahr 
 
 # Vorgehen:
 
-1. Datenaufbereitung: Die Tagesdateien werden gefiltert auf Züge mit Abfahrt an einem der 10 untersuchten Bahnhöfe. Ausgefallene Züge, Durchfahrten ohne Halt und Abfahrten ohne gemessene Zeit (Status ≠ REAL) werden entfernt. Behalten werden Bahnhof, Datum, Zugtyp sowie geplante und tatsächliche Abfahrtszeit. Daraus werden die Abfahrtsverspätung in Minuten, der Wochentag (aus dem Datum) und die Tageszeit (Stunde der geplanten Abfahrt) berechnet. Alle Abfahrten werden in einem gemeinsamen Datensatz gespeichert.
-2. Power-Analyse: Mit einer Power-Analyse wird geprüft, ob die Stichprobengrösse pro Bahnhof ausreicht, um einen relevanten Unterschied der Verspätung zwischen den Bahnhöfen signifikant nachzuweisen. Da an grossen Bahnhöfen täglich mehrere hundert bis über tausend Züge abfahren, wird ein ausreichend grosses n erwartet.
-3. Signifikanzniveau und Power definieren: Verwendet werden das Signifikanzniveau α = 0.05 und eine angestrebte Power von 1 − β = 0.80, entsprechend den üblichen Konventionen nach Cohen (1988).
-4. Analyse: Die Fragestellungen werden mit multipler linearer Regression (OLS) in Python (statsmodels) beantwortet: Verspätung ~ Bahnhof + Zugtyp + Tageszeit + Wochentag, alle als Dummy-Variablen. Für Frage 1 wird der Zuwachs des adjustierten R² pro Faktor verglichen, für Frage 2 die Bahnhofskoeffizienten. Dargestellt werden Koeffizienten mit Konfidenzintervallen, adjustiertes R² und eine Residuenanalyse. Wegen der grossen Stichprobe wird vor allem die Effektgrösse interpretiert. Die Ergebnisse werden in einem separaten PDF-Bericht festgehalten.
+1. Datenaufbereitung: Die Tagesdateien werden gefiltert auf Züge mit Abfahrt an einem der 10 untersuchten Bahnhöfe. Ausgefallene Züge, Durchfahrten ohne Halt und Abfahrten ohne gemessene Zeit (Status ≠ REAL) werden entfernt. Behalten werden Bahnhof, Datum, Zugtyp sowie geplante und tatsächliche Abfahrtszeit. Daraus werden die Abfahrtsverspätung in Minuten, der Wochentag (aus dem Datum) und die Tageszeit (Stunde der geplanten Abfahrt) berechnet. Alle Abfahrten werden in einem gemeinsamen Datensatz gespeichert. Untersucht wird der Zeitraum vom 1.1. bis 31.12.2025 mit insgesamt 2'717'696 Abfahrten. Da die Gamma-Verteilung strikt positive Werte verlangt, werden für das GLM nur Abfahrten mit einer Verspätung > 0 verwendet. Abfahrten mit einer Verspätung ≤ 0 (12'061 Abfahrten bzw. 0.4 %) werden ausgeschlossen. Das GLM basiert damit auf 2'705'635 Abfahrten.
+2. Power- bzw. Sensitivitätsanalyse: Da die Daten bereits vollständig vorliegen, wird keine a-priori Power-Analyse zur Planung der Stichprobengrösse durchgeführt. Stattdessen wird geprüft, wie klein ein Unterschied der Verspätung zwischen zwei Bahnhöfen (Zürich HB und Bern) sein darf, damit er mit einem zweiseitigen t-Test noch signifikant nachgewiesen werden kann. Zusätzlich wird berechnet, wie viele Abfahrten pro Bahnhof für einen praktisch relevanten Unterschied von 30 Sekunden nötig wären. Da an grossen Bahnhöfen täglich mehrere hundert bis über tausend Züge abfahren, wird erwartet, dass bereits sehr kleine Unterschiede nachweisbar sind.
+3. Signifikanzniveau und Power definieren: Verwendet werden das Signifikanzniveau α = 0.05 und eine angestrebte Power von 1 − β = 0.80, entsprechend den üblichen Konventionen nach Cohen (1988). Bei mehreren Tests wird α nach Bonferroni korrigiert.
+4. Analyse: Die Fragestellungen werden mit einem Gamma-GLM mit Log-Link in Python (statsmodels) beantwortet: Verspätung ~ Bahnhof + Zugtyp + Tageszeit + Wochentag, alle als Dummy-Variablen. Die Koeffizienten werden als multiplikative Faktoren exp(β) interpretiert. Für Frage 1 wird jeder Faktor einmal aus dem vollen Modell weggelassen und mit einem Likelihood-Ratio-Test geprüft. Die Wichtigkeit der Faktoren wird über die Abnahme des McFadden-R² verglichen. Für Frage 2 wird jeder Bahnhof mit dem Durchschnitt aller Bahnhöfe verglichen (Effektkodierung, einseitiger Test). Dargestellt werden Koeffizienten mit Konfidenzintervallen und das McFadden-R². Eine multiple lineare Regression (OLS) dient als Vergleichsmodell. Wegen der grossen Stichprobe wird vor allem die Effektgrösse interpretiert. 
 
 # Bahnhöfe:
 
@@ -45,8 +43,22 @@ DTV = durchschnittlicher täglicher Verkehr (alle Tage), DWV = Werktage (Mo–Fr
 
 # Warum Abfahrts- statt Ankunftsverspätung?
 
-Untersucht wird die Abfahrtsverspätung, weil sie abbildet, was Reisende an den untersuchten Bahnhöfen direkt erleben. Bei Zügen, die an einem der Bahnhöfe starten, hängt sie fast nur von den Abläufen vor Ort ab. Bei durchfahrenden Zügen enthält sie zwar auch Verspätungen, die unterwegs entstanden sind, insgesamt ist sie aber weniger von der übrigen Strecke abhängig als die Ankunftsverspätung. Zu beachten ist, dass die offizielle Pünktlichkeitsstatistik der SBB auf der Ankunft beruht (pünktlich = weniger als 3 Minuten Verspätung). Die Resultate dieser Arbeit sind darum nicht direkt mit den SBB-Pünktlichkeitswerten vergleichbar.
+Untersucht wird die Abfahrtsverspätung, weil sie abbildet, was Reisende an den untersuchten Bahnhöfen direkt erleben. Die Fragestellung ist damit bewusst aus Sicht der Reisenden formuliert: Für sie zählt, ob ein Zug pünktlich abfährt, unabhängig davon, woher die Verspätung stammt. Bei Zügen, die an einem der Bahnhöfe beginnen, hängt die Abfahrtsverspätung fast nur von den Abläufen vor Ort ab. Bei Zügen, die bereits unterwegs sind, enthält sie auch Verspätungen, die der Zug mitbringt. Die Bahnhofseffekte zeigen deshalb, wo Reisende mit Verspätungen rechnen müssen, aber nicht zwingend, wo diese entstehen. Zu beachten ist zudem, dass die offizielle Pünktlichkeitsstatistik der SBB auf der Ankunft beruht (pünktlich = weniger als 3 Minuten Verspätung). Die Resultate dieser Arbeit sind darum nicht direkt mit den SBB-Pünktlichkeitswerten vergleichbar.
+
+# Struktur und Reproduzierbarkeit:
+
+- `projekt.ipynb`: das ausgeführte Notebook mit allen Schritten, Ergebnissen und Interpretationen
+- `README.md`: diese Beschreibung
+
+Die Rohdaten (mehrere GB) und der aufbereitete Datensatz (> 100 MB) sind nicht im Repository gespeichert. Sie werden im ersten Teil des Notebooks automatisch aus dem Archiv von opentransportdata.swiss heruntergeladen und gefiltert (Laufzeit: mehrere Stunden). Danach liegt der Datensatz lokal unter `daten/aufbereitet.csv`.
+
+Verwendet wurden Python 3.12 mit pandas, numpy, matplotlib, seaborn, statsmodels, scipy, requests und beautifulsoup4.
+
+# Ergebnisse:
 
 # Literaturverzeichnis:
 Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Routledge. https://doi.org/10.4324/9780203771587
+
+opentransportdata.swiss, Ist-Daten 2025, Archiv, abgerufen am 27.11.2026 von https://archive.opentransportdata.swiss/actual_data_archive.htm#2025
+
 SBB Open Data, Datensatz «Passagierfrequenz», Jahr 2025, abgerufen am 27.11.2026 von https://data.sbb.ch/explore/dataset/passagierfrequenz/table/?disjunctive.kt_ct_cantone&disjunctive.isb_gi&refine.jahr_annee_anno=2025&sort=dtv_tjm_tgm
